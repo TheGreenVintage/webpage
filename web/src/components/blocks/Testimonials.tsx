@@ -4,7 +4,7 @@ import React from "react";
 
 import "swiper/css/bundle";
 
-import { Autoplay } from "swiper";
+import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import Image from "next/image";
 import { PictureType } from "../DynamicContentPage";
@@ -20,7 +20,14 @@ type Props = {
   testimonials: TestimonialType[];
 };
 
+const AVATARS_PER_VIEW = 3;
+
 export default function Testimonials({ testimonials }: Props) {
+  // Swiper needs more slides than it shows to loop. Repeat the whole list so
+  // the avatars stay in step with the testimonials.
+  const copies = Math.ceil((AVATARS_PER_VIEW * 2) / (testimonials.length || 1));
+  const avatars = Array.from({ length: copies }, () => testimonials).flat();
+
   return (
     <section className="bd-testimonial-area gray-bg pt-100 pb-100 fix">
       <div className="container">
@@ -62,15 +69,15 @@ export default function Testimonials({ testimonials }: Props) {
                   modules={[Autoplay]}
                   loop={true}
                   spaceBetween={0}
-                  slidesPerView={3}
+                  slidesPerView={AVATARS_PER_VIEW}
                   centeredSlides={true}
                   watchSlidesProgress={false}
                   autoplay={{
                     delay: 8000,
                   }}
                 >
-                  {testimonials.map(({ name, avatar }) => (
-                    <SwiperSlide key={name}>
+                  {avatars.map(({ name, avatar }, index) => (
+                    <SwiperSlide key={index}>
                       <div className="bd-testimonial-img">
                         <Image
                           src={avatar.url}

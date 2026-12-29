@@ -7,7 +7,7 @@ import Link from "next/link";
 // Import Swiper styles
 import "swiper/css/bundle";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper";
+import { Autoplay } from "swiper/modules";
 import { PictureType } from "./DynamicContentPage";
 
 type HeroSlide = {
