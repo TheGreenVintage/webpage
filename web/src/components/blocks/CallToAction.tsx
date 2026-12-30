@@ -1,6 +1,6 @@
 "use client";
 
-import imgproxyLoader from "@/lib/imgproxyLoader";
+import backgroundImageUrl from "@/lib/backgroundImage";
 import classNames from "classnames";
 import { PictureType } from "../DynamicContentPage";
 
@@ -19,16 +19,10 @@ export default function CallToAction({
 }: Props) {
   const download = url.endsWith(".pdf");
 
-  const backgroundImageUrl = imgproxyLoader({
-    src: background.url,
-    width: background.width,
-    quality: 50,
-  });
-
   return (
     <section
       className="bd-call-to-action-area"
-      style={{ backgroundImage: `url(${backgroundImageUrl})` }}
+      style={{ backgroundImage: `url(${backgroundImageUrl(background)})` }}
     >
       <div className="container">
         <div className="row justify-content-center pt-150 pb-150">

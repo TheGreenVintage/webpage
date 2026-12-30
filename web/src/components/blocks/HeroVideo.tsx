@@ -1,6 +1,6 @@
 "use client";
 
-import imgproxyLoader from "@/lib/imgproxyLoader";
+import backgroundImageUrl from "@/lib/backgroundImage";
 import { Locale, tl } from "@/lib/locale";
 import { PictureType } from "../DynamicContentPage";
 
@@ -13,16 +13,11 @@ type Props = {
 
 export default function HeroVideo({ locale, title, url, background }: Props) {
   const t = tl(locale);
-  const backgroundImageUrl = imgproxyLoader({
-    src: background.url,
-    width: background.width,
-    quality: 50,
-  });
 
   return (
     <section
       className="bd-video-area"
-      style={{ backgroundImage: `url(${backgroundImageUrl})` }}
+      style={{ backgroundImage: `url(${backgroundImageUrl(background)})` }}
     >
       <div className="container">
         <div className="row justify-content-center pt-120 pb-120">

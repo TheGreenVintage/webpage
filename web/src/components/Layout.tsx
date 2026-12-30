@@ -1,9 +1,8 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { Inter, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 
 import { Locale, tl } from "@/lib/locale";
-import classNames from "classnames";
 import Script from "next/script";
 import "./index.scss";
 import JsonLD from "./JsonLD";
@@ -13,7 +12,6 @@ import "../../public/assets/css/custom-animation.min.css";
 import "../../public/assets/css/flaticon.min.css";
 import "../../public/assets/css/fontawesome.min.css";
 
-const inter = Inter({ subsets: ["latin"] });
 const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
@@ -63,7 +61,7 @@ export default function Layout({
 
   return (
     <html lang={locale} suppressHydrationWarning={true}>
-      <body className={classNames(inter.className, poppins.className)}>
+      <body className={poppins.className}>
         <Header locale={locale} />
         {children}
         <Footer locale={locale} />

@@ -42,6 +42,7 @@ export default function Header({ locale }: Props) {
                         alt={t("us.name")}
                         width={90}
                         height={80}
+                        loading="eager"
                         style={{ height: "auto" }}
                       />
                     </Link>
