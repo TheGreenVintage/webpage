@@ -146,9 +146,9 @@ export default function Footer({ locale }: Props) {
                   }}
                 >
                   <Image
-                    src="/assets/img/biosphere.png"
+                    src="/assets/img/barcelona-sustainable-destination.png"
                     unoptimized
-                    alt="Biosphere"
+                    alt="Barcelona Sustainable Destination"
                     width={90}
                     height={120}
                   />
