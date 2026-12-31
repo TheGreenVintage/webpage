@@ -5,6 +5,7 @@ import {
 } from "@/loaders/teamBuilding";
 import { loader as teamBuildingsLoader } from "@/loaders/teamBuildings";
 import TeamBuilding from "@/components/TeamBuilding";
+import { teamBuildingTranslations } from "@/loaders/translations";
 import { notFound } from "next/navigation";
 import { generateMetadataByLocale } from "@/lib/generateMetadata";
 import { nl } from "@/lib/navigation";
@@ -52,6 +53,7 @@ export async function generateMetadata(props: Props) {
     metaTitle,
     metaDescription,
     includeCompanyName: false,
+    translations: await teamBuildingTranslations(teamBuilding.documentId),
   });
 }
 

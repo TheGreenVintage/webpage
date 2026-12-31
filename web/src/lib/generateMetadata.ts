@@ -2,6 +2,7 @@ import { Locale, defaultLocale, locales, tl } from "@/lib/locale";
 import { compact } from "lodash";
 import type { Metadata } from "next";
 import { AlternateURLs } from "next/dist/lib/metadata/types/alternative-urls-types";
+import type { Translations } from "@/loaders/translations";
 import { nl } from "./navigation";
 
 type SocialNetworkImage = {
@@ -20,6 +21,7 @@ interface GenerateMetadataArgs {
   includeCompanyName?: boolean;
   openGraphImage?: SocialNetworkImage | null;
   twitterImage?: SocialNetworkImage | null;
+  translations?: Translations;
 }
 
 const siteName = "The Green Vintage Events";
@@ -34,20 +36,26 @@ export async function generateMetadataByLocale({
   includeCompanyName = true,
   openGraphImage,
   twitterImage,
+  translations = {},
 }: GenerateMetadataArgs): Promise<Metadata> {
-  const languages = locales.reduce<Record<string, string>>((memo, language) => {
-    memo[language] = nl(language)(section);
+  // Pages with their own slug only link to the translations that exist.
+  const languages = tail
+    ? translations
+    : locales.reduce<Translations>((memo, language) => {
+        memo[language] = nl(language)(section);
 
-    return memo;
-  }, {});
+        return memo;
+      }, {});
 
-  const xDefault = { "x-default": nl(defaultLocale)(section) };
+  const defaultPath = languages[defaultLocale];
+  const xDefault = defaultPath ? { "x-default": defaultPath } : {};
 
   const canonical = tail ? tail : nl(locale)(section);
 
   const alternates: AlternateURLs = {
     canonical,
-    languages: !tail ? { ...languages, ...xDefault } : {},
+    languages:
+      Object.keys(languages).length > 1 ? { ...languages, ...xDefault } : {},
   };
 
   const defaultMetaTitle = compact([

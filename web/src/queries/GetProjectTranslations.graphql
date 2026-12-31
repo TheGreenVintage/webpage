@@ -1,0 +1,23 @@
+query GetProjectTranslations($documentId: ID!) {
+  en: projects(
+    locale: "en"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  ca: projects(
+    locale: "ca"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  es: projects(
+    locale: "es"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+}

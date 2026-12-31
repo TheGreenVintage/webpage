@@ -1,0 +1,29 @@
+query GetPostTranslations($documentId: ID!, $lteDate: Date!) {
+  en: posts(
+    locale: "en"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId }, date: { lte: $lteDate } }
+  ) {
+    slug
+    date
+    publishedAt
+  }
+  ca: posts(
+    locale: "ca"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId }, date: { lte: $lteDate } }
+  ) {
+    slug
+    date
+    publishedAt
+  }
+  es: posts(
+    locale: "es"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId }, date: { lte: $lteDate } }
+  ) {
+    slug
+    date
+    publishedAt
+  }
+}

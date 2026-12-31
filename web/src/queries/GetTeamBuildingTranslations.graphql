@@ -1,0 +1,23 @@
+query GetTeamBuildingTranslations($documentId: ID!) {
+  en: teamBuildings(
+    locale: "en"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  ca: teamBuildings(
+    locale: "ca"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  es: teamBuildings(
+    locale: "es"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+}

@@ -75,7 +75,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
             return [
               {
-                url: domain(`${n("blog")}?page=${page + 1}`),
+                url: domain(
+                  page === 0 ? n("blog") : `${n("blog")}?page=${page + 1}`,
+                ),
                 lastModified: postsUrls[0]?.lastModified,
                 changeFrequency: "monthly",
                 priority: 0.5,

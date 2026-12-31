@@ -4,6 +4,7 @@ query GetTeamBuilding($locale: I18NLocaleCode!, $slug: String!) {
     filters: { slug: { eq: $slug } }
     status: PUBLISHED
   ) {
+    documentId
     title
     meta_title
     meta_description

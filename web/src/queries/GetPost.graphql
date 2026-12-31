@@ -9,6 +9,7 @@ query GetPost(
     locale: $locale
     filters: { slug: { eq: $slug }, date: { lte: $lteDate } }
   ) {
+    documentId
     title
     slug
     meta_title

@@ -2,6 +2,7 @@ import React from "react";
 import Project from "@/components/Project";
 import { loader as projectLoader } from "@/loaders/project";
 import { loader as projectsLoader } from "@/loaders/projects";
+import { projectTranslations } from "@/loaders/translations";
 import { notFound } from "next/navigation";
 import { nl } from "@/lib/navigation";
 import { generateMetadataByLocale } from "@/lib/generateMetadata";
@@ -46,6 +47,7 @@ export async function generateMetadata(props: Props) {
     metaTitle,
     metaDescription,
     includeCompanyName: false,
+    translations: await projectTranslations(project.documentId),
   });
 }
 

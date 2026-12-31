@@ -143,7 +143,9 @@ export default function Blog({ locale, posts, page, pageCount }: Props) {
                       <li key={i}>
                         <a
                           className="page-numbers"
-                          href={`${n("blog")}?page=${i + 1}`}
+                          href={
+                            i === 0 ? n("blog") : `${n("blog")}?page=${i + 1}`
+                          }
                         >
                           {i + 1}
                         </a>

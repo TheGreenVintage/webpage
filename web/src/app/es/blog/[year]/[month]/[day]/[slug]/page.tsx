@@ -3,9 +3,10 @@ import { generateStaticParamsForLocale } from "@/lib/blog";
 import { generateMetadataByLocale } from "@/lib/generateMetadata";
 import imgproxyLoader from "@/lib/imgproxyLoader";
 import { es as locale } from "@/lib/locale";
-import { np } from "@/lib/navigation";
+import { nl, np } from "@/lib/navigation";
 import { loader as postLoader } from "@/loaders/post";
-import { notFound } from "next/navigation";
+import { postTranslations } from "@/loaders/translations";
+import { notFound, permanentRedirect } from "next/navigation";
 
 type Props = {
   params: Promise<{
@@ -33,8 +34,7 @@ export async function generateMetadata(props: Props) {
   const { post } = data;
 
   const p = np(locale);
-  const date = new Date(+params.year, +params.month - 1, +params.day);
-  const tail = p(date, params.slug, true);
+  const tail = p(post.date || post.publishedAt, params.slug, true);
 
   const metaTitle = post.meta_title;
   const metaDescription = post.meta_description;
@@ -47,6 +47,7 @@ export async function generateMetadata(props: Props) {
     metaTitle,
     metaDescription,
     includeCompanyName: false,
+    translations: await postTranslations(post.documentId),
     twitterImage: {
       url: imgproxyLoader({
         src: `${tail}/twitter-image`,
@@ -75,6 +76,13 @@ export default async function Page(props: Props) {
   if (!data) notFound();
 
   const { post, recent, related } = data;
+
+  // The post is found by its slug, so any other date is a duplicate URL.
+  const path = np(locale)(post.date || post.publishedAt, params.slug);
+  const { year, month, day, slug } = params;
+
+  if (path !== `${nl(locale)("blog")}/${year}/${month}/${day}/${slug}`)
+    permanentRedirect(path);
 
   return <Post locale={locale} post={post} recent={recent} related={related} />;
 }

@@ -2767,7 +2767,29 @@ export type GetPostQueryVariables = Exact<{
 }>;
 
 
-export type GetPostQuery = { __typename?: 'Query', posts: Array<{ __typename?: 'Post', title: string, slug: string, meta_title?: string | null, meta_description?: string | null, publishedAt?: any | null, date?: any | null, author?: { __typename?: 'Author', name: string, photo: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } } | null, cover?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null, content: Array<{ __typename: 'ComponentContentChecklist', title?: string | null, items?: Array<{ __typename?: 'ComponentContentItems', text?: string | null } | null> | null } | { __typename: 'ComponentContentFaqs', items?: Array<{ __typename?: 'ComponentContentSubfaq', question: string, answer: string } | null> | null } | { __typename: 'ComponentContentGallery', id: string, media: Array<{ __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null> } | { __typename: 'ComponentContentImage', id: string, alt?: string | null, picture?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null } | { __typename: 'ComponentContentQuote', author: string, quote: string } | { __typename: 'ComponentContentText', id: string, text?: string | null } | { __typename: 'Error' } | null> } | null>, recent: Array<{ __typename?: 'Post', title: string, slug: string, publishedAt?: any | null, date?: any | null, author?: { __typename?: 'Author', name: string, photo: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } } | null, cover?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null } | null> };
+export type GetPostQuery = { __typename?: 'Query', posts: Array<{ __typename?: 'Post', documentId: string, title: string, slug: string, meta_title?: string | null, meta_description?: string | null, publishedAt?: any | null, date?: any | null, author?: { __typename?: 'Author', name: string, photo: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } } | null, cover?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null, content: Array<{ __typename: 'ComponentContentChecklist', title?: string | null, items?: Array<{ __typename?: 'ComponentContentItems', text?: string | null } | null> | null } | { __typename: 'ComponentContentFaqs', items?: Array<{ __typename?: 'ComponentContentSubfaq', question: string, answer: string } | null> | null } | { __typename: 'ComponentContentGallery', id: string, media: Array<{ __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null> } | { __typename: 'ComponentContentImage', id: string, alt?: string | null, picture?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null } | { __typename: 'ComponentContentQuote', author: string, quote: string } | { __typename: 'ComponentContentText', id: string, text?: string | null } | { __typename: 'Error' } | null> } | null>, recent: Array<{ __typename?: 'Post', title: string, slug: string, publishedAt?: any | null, date?: any | null, author?: { __typename?: 'Author', name: string, photo: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } } | null, cover?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null } | null> };
+
+export type GetPostTranslationsQueryVariables = Exact<{
+  documentId: Scalars['ID']['input'];
+  lteDate: Scalars['Date']['input'];
+}>;
+
+
+export type GetPostTranslationsQuery = { __typename?: 'Query', en: Array<{ __typename?: 'Post', slug: string, date?: any | null, publishedAt?: any | null } | null>, ca: Array<{ __typename?: 'Post', slug: string, date?: any | null, publishedAt?: any | null } | null>, es: Array<{ __typename?: 'Post', slug: string, date?: any | null, publishedAt?: any | null } | null> };
+
+export type GetProjectTranslationsQueryVariables = Exact<{
+  documentId: Scalars['ID']['input'];
+}>;
+
+
+export type GetProjectTranslationsQuery = { __typename?: 'Query', en: Array<{ __typename?: 'Project', slug: string } | null>, ca: Array<{ __typename?: 'Project', slug: string } | null>, es: Array<{ __typename?: 'Project', slug: string } | null> };
+
+export type GetTeamBuildingTranslationsQueryVariables = Exact<{
+  documentId: Scalars['ID']['input'];
+}>;
+
+
+export type GetTeamBuildingTranslationsQuery = { __typename?: 'Query', en: Array<{ __typename?: 'TeamBuilding', slug: string } | null>, ca: Array<{ __typename?: 'TeamBuilding', slug: string } | null>, es: Array<{ __typename?: 'TeamBuilding', slug: string } | null> };
 
 export type GetPostsQueryVariables = Exact<{
   locale: Scalars['I18NLocaleCode']['input'];
@@ -2785,7 +2807,7 @@ export type GetProjectQueryVariables = Exact<{
 }>;
 
 
-export type GetProjectQuery = { __typename?: 'Query', projects: Array<{ __typename?: 'Project', title: string, meta_title?: string | null, meta_description?: string | null, slug: string, cover: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null }, content: Array<{ __typename: 'ComponentContentChecklist', title?: string | null, items?: Array<{ __typename?: 'ComponentContentItems', text?: string | null } | null> | null } | { __typename: 'ComponentContentFaqs', items?: Array<{ __typename?: 'ComponentContentSubfaq', question: string, answer: string } | null> | null } | { __typename: 'ComponentContentGallery', id: string, media: Array<{ __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null, caption?: string | null } | null> } | { __typename: 'ComponentContentImage', id: string, picture?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null, caption?: string | null } | null } | { __typename: 'ComponentContentItems' } | { __typename: 'ComponentContentQuote', author: string, quote: string } | { __typename: 'ComponentContentText', id: string, text?: string | null } | { __typename: 'Error' } | null> } | null> };
+export type GetProjectQuery = { __typename?: 'Query', projects: Array<{ __typename?: 'Project', documentId: string, title: string, meta_title?: string | null, meta_description?: string | null, slug: string, cover: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null }, content: Array<{ __typename: 'ComponentContentChecklist', title?: string | null, items?: Array<{ __typename?: 'ComponentContentItems', text?: string | null } | null> | null } | { __typename: 'ComponentContentFaqs', items?: Array<{ __typename?: 'ComponentContentSubfaq', question: string, answer: string } | null> | null } | { __typename: 'ComponentContentGallery', id: string, media: Array<{ __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null, caption?: string | null } | null> } | { __typename: 'ComponentContentImage', id: string, picture?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null, caption?: string | null } | null } | { __typename: 'ComponentContentItems' } | { __typename: 'ComponentContentQuote', author: string, quote: string } | { __typename: 'ComponentContentText', id: string, text?: string | null } | { __typename: 'Error' } | null> } | null> };
 
 export type GetProjectsQueryVariables = Exact<{
   locale: Scalars['I18NLocaleCode']['input'];
@@ -2829,7 +2851,7 @@ export type GetTeamBuildingQueryVariables = Exact<{
 }>;
 
 
-export type GetTeamBuildingQuery = { __typename?: 'Query', teamBuildings: Array<{ __typename?: 'TeamBuilding', title: string, meta_title?: string | null, meta_description?: string | null, duration?: number | null, localization: string, accessible: boolean, language?: any | null, slug: string, benefitsTitle?: string | null, cover: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null }, benefits: Array<{ __typename?: 'ComponentOtherBenefits', benefit?: string | null } | null>, content: Array<{ __typename: 'ComponentContentChecklist', title?: string | null, items?: Array<{ __typename?: 'ComponentContentItems', text?: string | null } | null> | null } | { __typename: 'ComponentContentFaqs', items?: Array<{ __typename?: 'ComponentContentSubfaq', question: string, answer: string } | null> | null } | { __typename: 'ComponentContentGallery', id: string, media: Array<{ __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null> } | { __typename: 'ComponentContentImage', id: string, picture?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null } | { __typename: 'ComponentContentQuote', author: string, quote: string } | { __typename: 'ComponentContentText', id: string, text?: string | null } | { __typename: 'Error' } | null> } | null>, others: Array<{ __typename?: 'TeamBuilding', title: string, slug: string, cover: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } } | null> };
+export type GetTeamBuildingQuery = { __typename?: 'Query', teamBuildings: Array<{ __typename?: 'TeamBuilding', documentId: string, title: string, meta_title?: string | null, meta_description?: string | null, duration?: number | null, localization: string, accessible: boolean, language?: any | null, slug: string, benefitsTitle?: string | null, cover: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null }, benefits: Array<{ __typename?: 'ComponentOtherBenefits', benefit?: string | null } | null>, content: Array<{ __typename: 'ComponentContentChecklist', title?: string | null, items?: Array<{ __typename?: 'ComponentContentItems', text?: string | null } | null> | null } | { __typename: 'ComponentContentFaqs', items?: Array<{ __typename?: 'ComponentContentSubfaq', question: string, answer: string } | null> | null } | { __typename: 'ComponentContentGallery', id: string, media: Array<{ __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null> } | { __typename: 'ComponentContentImage', id: string, picture?: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } | null } | { __typename: 'ComponentContentQuote', author: string, quote: string } | { __typename: 'ComponentContentText', id: string, text?: string | null } | { __typename: 'Error' } | null> } | null>, others: Array<{ __typename?: 'TeamBuilding', title: string, slug: string, cover: { __typename?: 'UploadFile', url: string, width?: number | null, height?: number | null, alternativeText?: string | null } } | null> };
 
 export type GetTeamBuildingsQueryVariables = Exact<{
   locale: Scalars['I18NLocaleCode']['input'];
@@ -4293,6 +4315,7 @@ export const GetPostDocument = gql`
     locale: $locale
     filters: {slug: {eq: $slug}, date: {lte: $lteDate}}
   ) {
+    documentId
     title
     slug
     meta_title
@@ -4386,6 +4409,87 @@ export const GetPostDocument = gql`
   }
 }
     `;
+export const GetPostTranslationsDocument = gql`
+    query GetPostTranslations($documentId: ID!, $lteDate: Date!) {
+  en: posts(
+    locale: "en"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId }, date: { lte: $lteDate } }
+  ) {
+    slug
+    date
+    publishedAt
+  }
+  ca: posts(
+    locale: "ca"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId }, date: { lte: $lteDate } }
+  ) {
+    slug
+    date
+    publishedAt
+  }
+  es: posts(
+    locale: "es"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId }, date: { lte: $lteDate } }
+  ) {
+    slug
+    date
+    publishedAt
+  }
+}
+    `;
+export const GetProjectTranslationsDocument = gql`
+    query GetProjectTranslations($documentId: ID!) {
+  en: projects(
+    locale: "en"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  ca: projects(
+    locale: "ca"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  es: projects(
+    locale: "es"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+}
+    `;
+export const GetTeamBuildingTranslationsDocument = gql`
+    query GetTeamBuildingTranslations($documentId: ID!) {
+  en: teamBuildings(
+    locale: "en"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  ca: teamBuildings(
+    locale: "ca"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+  es: teamBuildings(
+    locale: "es"
+    status: PUBLISHED
+    filters: { documentId: { eq: $documentId } }
+  ) {
+    slug
+  }
+}
+    `;
 export const GetPostsDocument = gql`
     query GetPosts($locale: I18NLocaleCode!, $page: Int!, $pageSize: Int!, $lteDate: Date!) {
   posts_connection(
@@ -4426,6 +4530,7 @@ export const GetPostsDocument = gql`
 export const GetProjectDocument = gql`
     query GetProject($locale: I18NLocaleCode!, $slug: String!) {
   projects(locale: $locale, filters: {slug: {eq: $slug}}, status: PUBLISHED) {
+    documentId
     title
     meta_title
     meta_description
@@ -5371,6 +5476,7 @@ export const GetSustainabilityDocument = gql`
 export const GetTeamBuildingDocument = gql`
     query GetTeamBuilding($locale: I18NLocaleCode!, $slug: String!) {
   teamBuildings(locale: $locale, filters: {slug: {eq: $slug}}, status: PUBLISHED) {
+    documentId
     title
     meta_title
     meta_description
