@@ -49,6 +49,7 @@ function ImageContent({ content, locale }: ImageProps) {
         src={imageUrl}
         alt={alt || alternativeText || ""}
         style={{ minWidth: "75%", borderRadius: 10 }}
+        sizes="(max-width: 991px) 100vw, 640px"
         width={600}
         height={400}
       />

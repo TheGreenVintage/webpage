@@ -48,12 +48,20 @@ export async function generateMetadata(props: Props) {
     metaDescription,
     includeCompanyName: false,
     twitterImage: {
-      url: imgproxyLoader({ src: `${tail}/twitter-image`, width: 1200 }),
+      url: imgproxyLoader({
+        src: `${tail}/twitter-image`,
+        width: 1200,
+        format: "png",
+      }),
       width: 1200,
       height: 630,
     },
     openGraphImage: {
-      url: imgproxyLoader({ src: `${tail}/opengraph-image`, width: 1200 }),
+      url: imgproxyLoader({
+        src: `${tail}/opengraph-image`,
+        width: 1200,
+        format: "png",
+      }),
       width: 1200,
       height: 630,
     },

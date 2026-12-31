@@ -64,6 +64,7 @@ export default async function Post({ locale, post, recent, related }: Props) {
                       src={picture.url}
                       className="img-fluid"
                       alt={picture.alternativeText || title}
+                      sizes="(max-width: 991px) 100vw, 854px"
                       width={854}
                       height={480}
                       priority
@@ -120,7 +121,6 @@ export default async function Post({ locale, post, recent, related }: Props) {
                               alt={title}
                               width={90}
                               height={90}
-                              priority
                               style={{ objectFit: "cover" }}
                             />
                           </Link>
@@ -165,7 +165,6 @@ export default async function Post({ locale, post, recent, related }: Props) {
                               alt={title}
                               width={90}
                               height={90}
-                              priority
                               style={{ objectFit: "cover" }}
                             />
                           </Link>

@@ -30,6 +30,7 @@ export default function SinglePictureDetail({
             <div className="bd-about-img mb-30">
               <Image
                 src={imageUrl}
+                sizes="(max-width: 599px) 100vw, 550px"
                 className="xss-w-full rounded-10"
                 alt={title}
                 width={width ?? 0}
