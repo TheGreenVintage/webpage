@@ -1,95 +1,129 @@
 "use client";
 
 import { Locale, tl } from "@/lib/locale";
+import {
+  honeypotName,
+  initialQuoteState,
+  inputNames,
+  QuoteField,
+  quoteFields,
+  QuoteState,
+  readQuoteValues,
+  validateQuote,
+} from "@/lib/quoteForm";
 import { requestQuote } from "@/lib/requestQuote";
-import { useEffect, useRef, useState } from "react";
+import { unstable_rethrow } from "next/navigation";
+import { useActionState, useEffect, useRef } from "react";
 
 type Props = {
   locale: Locale;
 };
 
+const inputProps = {
+  name: { type: "text", autoComplete: "name", required: true },
+  email: { type: "email", autoComplete: "email", required: true },
+  phone: { type: "tel", autoComplete: "tel", required: false },
+  subject: { type: "text", autoComplete: "off", required: false },
+  message: { autoComplete: "off", required: true },
+} as const;
+
+async function submitQuote(
+  _previous: QuoteState,
+  formData: FormData,
+): Promise<QuoteState> {
+  const values = readQuoteValues(formData);
+  const errors = validateQuote(values);
+
+  if (Object.keys(errors).length > 0) {
+    return { status: "invalid", values, errors };
+  }
+
+  try {
+    return await requestQuote(formData);
+  } catch (error) {
+    // Next.js redirects by throwing
+    unstable_rethrow(error);
+
+    // No connection, or the page is older than the deployed server
+    return { status: "failed", values, errors: {} };
+  }
+}
+
 export default function ContactForm({ locale }: Props) {
-  const [sending, setSending] = useState<boolean>(false);
-  const [typing, setTyping] = useState<boolean>(false);
-  const [coordinates, setCoordinates] = useState<[number, number]>([0, 0]);
-  const textArea = useRef<HTMLTextAreaElement>(null);
-  const textAreaFake = useRef<HTMLTextAreaElement>(null);
+  const [state, formAction, sending] = useActionState(
+    submitQuote,
+    initialQuoteState,
+  );
+  const form = useRef<HTMLFormElement>(null);
   const t = tl(locale);
 
   useEffect(() => {
-    if (!textArea.current) return;
+    if (state.status !== "invalid") return;
 
-    textArea.current.placeholder = t("contact.form.message");
-  }, []);
+    form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [state]);
 
-  useEffect(() => {
-    if (!textAreaFake.current) return;
+  const renderField = (field: QuoteField) => {
+    const id = `contact-${field}`;
+    const error = state.errors[field];
+    const { required, ...rest } = inputProps[field];
+    const props = {
+      ...rest,
+      id,
+      name: inputNames[field],
+      defaultValue: state.values[field],
+      "aria-required": required,
+      "aria-invalid": Boolean(error),
+      "aria-describedby": error ? `${id}-error` : undefined,
+    };
 
-    textAreaFake.current.value = "";
-  }, []);
+    return (
+      <div className="bd-contact-field mb-20" key={field}>
+        <label htmlFor={id}>
+          {t(`contact.form.${field}`)}
+          {!required && <span> ({t("contact.form.optional")})</span>}
+        </label>
+        {field === "message" ? <textarea {...props} /> : <input {...props} />}
+        {error && (
+          <p className="bd-contact-field-error" id={`${id}-error`}>
+            {t(`contact.form.errors.${error}`)}
+          </p>
+        )}
+      </div>
+    );
+  };
 
   return (
-    <form action={requestQuote}>
+    // noValidate: the browser would show its messages in its own language
+    <form ref={form} action={formAction} noValidate>
       <input type="hidden" name="locale" value={locale} />
-      <div className="bd-contact-field mb-20">
-        <input
-          name="name"
-          type="text"
-          placeholder={t("contact.form.name")}
-          onKeyDown={() => setTyping(true)}
-        />
-      </div>
-      <div className="bd-contact-field mb-20">
-        <input
-          name="phone"
-          type="text"
-          placeholder={t("contact.form.phone")}
-          onKeyDown={() => setTyping(true)}
-        />
-      </div>
-      <div className="bd-contact-field mb-20">
-        <input
-          name="email"
-          type="text"
-          placeholder={t("contact.form.email")}
-          onKeyDown={() => setTyping(true)}
-        />
-      </div>
-      <div className="bd-contact-field mb-20">
-        <input
-          name="subject"
-          type="text"
-          placeholder={t("contact.form.subject")}
-          onKeyDown={() => setTyping(true)}
-        />
-      </div>
-      <div className="bd-contact-field mb-20">
+      {quoteFields.map(renderField)}
+      <div className="bd-contact-field nhighlight" aria-hidden="true">
         <textarea
-          name="ignore"
-          ref={textArea}
-          onKeyDown={() => setTyping(true)}
-        ></textarea>
-      </div>
-      <div className="bd-contact-field mb-20 nhighlight">
-        <textarea
-          name="message"
-          ref={textAreaFake}
+          name={honeypotName}
           placeholder={t("contact.form.message")}
-          onKeyDown={() => setTyping(true)}
+          tabIndex={-1}
+          autoComplete="off"
         ></textarea>
       </div>
-      <input type="hidden" name="ty" value={String(typing)} />
-      <input type="hidden" name="co" value={String(coordinates)} />
+      <div role="alert">
+        {state.status === "invalid" && (
+          <p className="bd-contact-form-error">
+            {t("contact.form.errors.invalid")}
+          </p>
+        )}
+        {state.status === "failed" && (
+          <p className="bd-contact-form-error">
+            {t("contact.form.errors.failed")}{" "}
+            <a href={`mailto:${t("us.email")}`}>{t("us.email")}</a>.
+          </p>
+        )}
+      </div>
       <div className="bd-contact-field">
         <button
           type="submit"
           className="theme-btn theme-btn w-full"
           disabled={sending}
-          onMouseDown={(event) => {
-            setCoordinates([event.clientX, event.clientY]);
-          }}
-          onSubmit={() => setSending(true)}
-          onKeyDown={() => setCoordinates([-1, -1])}
         >
           {sending ? t("contact.form.sending") : t("contact.form.submit")}
         </button>

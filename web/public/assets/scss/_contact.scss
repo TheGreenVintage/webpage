@@ -1,3 +1,5 @@
+$contact-error: #b3261e;
+
 /*----------------------------------------*/
 /*  11. Contact
 /*----------------------------------------*/
@@ -60,6 +62,36 @@
     }
 }
 .bd-contact-field {
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--clr-body-heading);
+        span {
+            font-weight: 400;
+            color: var(--clr-body-text);
+        }
+    }
+    input:focus-visible,
+    textarea:focus-visible {
+        box-shadow: 0 0 0 2px var(--clr-body-heading);
+    }
+    input,
+    textarea {
+        // Keep the focused field and its label below the sticky header
+        scroll-margin-top: 160px;
+        &[aria-invalid="true"] {
+            box-shadow: 0 0 0 2px $contact-error;
+            &:focus-visible {
+                box-shadow: 0 0 0 3px $contact-error;
+            }
+        }
+    }
+    .theme-btn:disabled {
+        opacity: 0.7;
+        cursor: progress;
+    }
     input,
     textarea {
         height: 60px;
@@ -94,6 +126,21 @@
     }
     .theme-btn {
         font-size: 16px;
+    }
+}
+.bd-contact-field-error,
+.bd-contact-form-error {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $contact-error;
+}
+.bd-contact-form-error {
+    margin: 0 0 20px;
+    font-size: 16px;
+    a {
+        color: inherit;
+        text-decoration: underline;
     }
 }
 .bd-contact-form-title {

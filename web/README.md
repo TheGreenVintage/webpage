@@ -14,6 +14,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Contact form
+
+The form sends an email with Mailgun. It reads these environment variables:
+
+| Variable | Needed | Value |
+|---|---|---|
+| `MAILGUN_API_KEY` | Yes | Key allowed to send from the domain below |
+| `MAILGUN_DOMAIN` | Recommended | Verified sending domain. Without it, the Mailgun sandbox is used |
+| `MAILGUN_API_URL` | EU domains only | `https://api.eu.mailgun.net` |
+| `CONTACT_TO` | No | Who receives the requests; separate several with commas |
+| `CONTACT_BCC` | No | Who gets a hidden copy; leave it empty for nobody |
+
+The email is sent from `web@<MAILGUN_DOMAIN>`, and replying to it writes to the visitor.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

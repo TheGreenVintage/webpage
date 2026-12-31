@@ -99,6 +99,18 @@ const translations = {
         message: "Message",
         submit: "Submit",
         sending: "Sending...",
+        optional: "optional",
+        errors: {
+          name_required: "Please enter your name.",
+          email_required: "Please enter your email so we can reply.",
+          email_invalid: "This email doesn't look right. Please check it.",
+          phone_invalid: "This phone number is too short. Please check it.",
+          message_required: "Please tell us what you need.",
+          too_long: "This text is too long. Please shorten it.",
+          invalid: "Please check the marked fields.",
+          failed:
+            "We couldn't send your message. Please try again, or write to us at",
+        },
       },
     },
     us: {
@@ -234,6 +246,18 @@ const translations = {
         message: "Mensaje",
         submit: "Enviar",
         sending: "Enviando...",
+        optional: "opcional",
+        errors: {
+          name_required: "Escribe tu nombre.",
+          email_required: "Escribe tu correo para que podamos responderte.",
+          email_invalid: "Este correo no parece correcto. Revísalo.",
+          phone_invalid: "Este teléfono es demasiado corto. Revísalo.",
+          message_required: "Cuéntanos qué necesitas.",
+          too_long: "Este texto es demasiado largo. Acórtalo un poco.",
+          invalid: "Revisa los campos marcados.",
+          failed:
+            "No hemos podido enviar tu mensaje. Inténtalo de nuevo o escríbenos a",
+        },
       },
     },
     us: {
@@ -369,6 +393,18 @@ const translations = {
         message: "Missatge",
         submit: "Enviar",
         sending: "Enviant...",
+        optional: "opcional",
+        errors: {
+          name_required: "Escriu el teu nom.",
+          email_required: "Escriu el teu correu perquè et puguem respondre.",
+          email_invalid: "Aquest correu no sembla correcte. Revisa'l.",
+          phone_invalid: "Aquest telèfon és massa curt. Revisa'l.",
+          message_required: "Explica'ns què necessites.",
+          too_long: "Aquest text és massa llarg. Escurça'l una mica.",
+          invalid: "Revisa els camps marcats.",
+          failed:
+            "No hem pogut enviar el teu missatge. Torna-ho a provar o escriu-nos a",
+        },
       },
     },
     us: {

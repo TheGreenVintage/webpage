@@ -1,143 +1,132 @@
 "use server";
 
 import { nl } from "@/lib/navigation";
+import {
+  honeypotName,
+  QuoteState,
+  QuoteValues,
+  readQuoteValues,
+  validateQuote,
+} from "@/lib/quoteForm";
 import { redirect } from "next/navigation";
-import formData from "form-data";
+import FormDataNode from "form-data";
 import Mailgun from "mailgun.js";
-import { Locale } from "./locale";
+import { defaultLocale, locales } from "./locale";
 
-const reportBot = async (reason: string, subject: string) => {
-  const body = JSON.stringify({
-    name: "Bot Detected",
-    url: "https://www.thegreenvintage.com",
-    domain: "thegreenvintage.com",
-    reason,
-    subject,
-  });
+// Used until MAILGUN_DOMAIN is set. See "Contact form" in the README.
+const sandboxDomain = "sandboxcbfea99dc8204e3e9510b31627f9259f.mailgun.org";
 
-  fetch("https://stats.thegreenvintage.com/api/event", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body,
-  });
+const reportBot = async () => {
+  try {
+    await fetch("https://stats.thegreenvintage.com/api/event", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: "Bot Detected",
+        url: "https://www.thegreenvintage.com",
+        domain: "thegreenvintage.com",
+        reason: "honeypot",
+      }),
+      signal: AbortSignal.timeout(3000),
+    });
+  } catch {
+    console.error("Contact form: bot event not recorded");
+  }
 };
 
-export async function requestQuote(formData: FormData) {
-  const locale = formData.get("locale") as Locale;
-  const n = nl(locale);
+// Never log what the visitor typed: it is personal data.
+export async function requestQuote(formData: FormData): Promise<QuoteState> {
+  const locale =
+    locales.find((item) => item === formData.get("locale")) ?? defaultLocale;
+  const values = readQuoteValues(formData);
 
-  const formGet = (name: string) => {
-    const value = formData.get(name);
+  if (formData.get(honeypotName)) {
+    console.log("Contact form: bot detected");
 
-    if (value) {
-      return value.toString();
-    }
+    await reportBot();
 
-    return "No " + name;
-  };
-
-  // The bot didn't fill out the fields with key strokes
-  if (formGet("ty") === "false") {
-    const subject = formGet("subject").slice(0, 150);
-    console.log(`Bot detected - Check 1: '${subject}...'`);
-
-    await reportBot("check1", subject);
-
-    return redirect(n("contact"));
+    // Not a silent redirect, in case a person ever ends up here
+    return { status: "failed", values, errors: {} };
   }
 
-  // The bot filled out the honeypot hidden input
-  if (Boolean(formData.get("message"))) {
-    const subject = formGet("subject").slice(0, 150);
-    console.log(`Bot detected - Check 2: '${subject}...'`);
+  const errors = validateQuote(values);
 
-    await reportBot("check2", subject);
-
-    return redirect(n("contact"));
+  if (Object.keys(errors).length > 0) {
+    return { status: "invalid", values, errors };
   }
-
-  // Testing purposes
-  if (formData.get("name")?.toString().includes("Bot")) {
-    const subject = formGet("subject").slice(0, 150);
-    console.log(`Bot detected - Check 3: '${subject}...'`);
-
-    await reportBot("check3", subject);
-
-    return redirect(n("contact"));
-  }
-
-  const rawFormData = {
-    name: formGet("name"),
-    phone: formGet("phone"),
-    email: formGet("email"),
-    subject: formGet("subject"),
-    body: formGet("ignore"), // The name of the field is "ignore" to trick the bot
-    locale: formGet("locale"),
-  };
-
-  console.log(rawFormData);
-
-  const text = `
-    Nom: ${rawFormData.name}
-    Email: ${rawFormData.email}
-    Telèfon: ${rawFormData.phone}
-    Títol: ${rawFormData.subject}
-    Missatge:
-    ${rawFormData.body}
-
-    Enviat des de: https://www.thegreenvintage.com
-  `;
-
-  const html = `
-    <p>Nom: ${rawFormData.name}</p>
-    <p>Email: ${rawFormData.email}</p>
-    <p>Telèfon: ${rawFormData.phone}</p>
-    <p>Títol: ${rawFormData.subject}</p>
-    <p>Missatge:</p>
-    <p>${rawFormData.body}</p>
-
-    <p>Enviat des de: <a href="https://www.thegreenvintage.com">The Green Vintage Events</a></p>
-  `;
-
-  const from = `${rawFormData.name} <${rawFormData.email}>`;
 
   try {
-    await sendMail(rawFormData.subject, from, text, html);
-
-    console.log("Mail sent!!!!");
+    await sendMail(values);
   } catch (error) {
-    console.error(error);
+    // Only the status: Mailgun's details can quote the visitor's address
+    const { status, name } = error as { status?: number; name?: string };
 
-    throw error;
+    console.error(
+      `Contact form: email not sent (status ${status ?? "none"}, ${name ?? "unknown error"})`,
+    );
+
+    return { status: "failed", values, errors: {} };
   }
 
-  redirect(n("contact_sent"));
+  console.log("Contact form: email sent");
+
+  redirect(nl(locale)("contact_sent"));
 }
 
-async function sendMail(
-  subject: string,
-  from: string,
-  text: string,
-  html: string,
-) {
-  const mailgun = new Mailgun(formData);
+function escapeHtml(text: string) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+async function sendMail(values: QuoteValues) {
+  const domain = process.env.MAILGUN_DOMAIN || sandboxDomain;
+
+  const mailgun = new Mailgun(FormDataNode);
   const mg = mailgun.client({
     username: "api",
     timeout: 10000,
-    key: process.env.MAILGUN_API_KEY ?? "empty-api-key",
+    key: process.env.MAILGUN_API_KEY || "empty-api-key",
+    url: process.env.MAILGUN_API_URL || "https://api.mailgun.net",
   });
 
-  return mg.messages.create(
-    "sandboxcbfea99dc8204e3e9510b31627f9259f.mailgun.org",
-    {
-      from,
-      to: "info@thegreenvintage.com",
-      bcc: "fcsonline@gmail.com",
-      subject,
-      text,
-      html,
-    },
-  );
+  const rows = [
+    ["Nom", values.name],
+    ["Email", values.email],
+    ["Telèfon", values.phone || "-"],
+    ["Títol", values.subject || "-"],
+  ];
+
+  const text = [
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    "Missatge:",
+    values.message,
+    "",
+    "Enviat des de: https://www.thegreenvintage.com",
+  ].join("\n");
+
+  const html = [
+    ...rows.map(([label, value]) => `<p>${label}: ${escapeHtml(value)}</p>`),
+    "<p>Missatge:</p>",
+    `<p>${escapeHtml(values.message).replace(/\r?\n/g, "<br>")}</p>`,
+    '<p>Enviat des de: <a href="https://www.thegreenvintage.com">The Green Vintage Events</a></p>',
+  ].join("\n");
+
+  // "??" so that an empty CONTACT_BCC means no copy
+  const bcc = process.env.CONTACT_BCC ?? "fcsonline@gmail.com";
+
+  return mg.messages.create(domain, {
+    from: `The Green Vintage <web@${domain}>`,
+    "h:Reply-To": values.email,
+    to: process.env.CONTACT_TO || "info@thegreenvintage.com",
+    ...(bcc ? { bcc } : {}),
+    subject: values.subject || `Missatge de ${values.name}`,
+    text,
+    html,
+  });
 }

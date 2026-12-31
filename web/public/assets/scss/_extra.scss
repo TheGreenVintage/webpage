@@ -68,6 +68,8 @@ h5.bd-service-sidebar-category-title {
 .nhighlight {
   opacity: 0.00001;
   height: 1px;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .bd-brand-item {
