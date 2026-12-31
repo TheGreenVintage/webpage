@@ -5,6 +5,7 @@ import { ContentType } from "@/loaders/corporativeParties";
 import DynamicComponentPage from "./DynamicContentPage";
 import { nl } from "@/lib/navigation";
 import JsonLD from "./JsonLD";
+import serviceJsonLD from "@/lib/serviceJsonLD";
 
 type Props = {
   locale: Locale;
@@ -25,18 +26,11 @@ export default function CorporativeParties({
 
   const title = overWritenTitle ?? t(`sections.subservices.${type}`);
 
-  const jd = {
-    "@context": "http://www.schema.org",
-    "@type": "product",
-    brand: "The Green Vintage Events",
-    name: title,
-    description: metaDescription ?? "",
-    aggregateRating: {
-      "@type": "aggregateRating",
-      ratingValue: `4.7${title.length}`,
-      reviewCount: `${title.length}`,
-    },
-  };
+  const jd = serviceJsonLD({
+    name: t(`sections.subservices.${type}`),
+    description: metaDescription,
+    path: n(type),
+  });
 
   return (
     <main>

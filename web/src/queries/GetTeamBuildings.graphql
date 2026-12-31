@@ -11,6 +11,7 @@ query GetTeamBuildings($locale: I18NLocaleCode!) {
     accessible
     language
     slug
+    updatedAt
     cover {
       url
       width

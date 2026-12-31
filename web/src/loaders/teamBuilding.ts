@@ -32,8 +32,9 @@ export const loader = async (locale: string, slug: string) => {
     },
   });
 
-  if (error || !data.teamBuildings || !data.teamBuildings[0])
-    throw new Error("Unable to load data");
+  if (error || !data.teamBuildings) throw new Error("Unable to load data");
+
+  if (!data.teamBuildings[0]) return undefined;
 
   return {
     teamBuilding: data.teamBuildings[0],

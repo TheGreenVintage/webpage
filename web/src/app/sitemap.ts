@@ -8,10 +8,6 @@ import { locales } from "@/lib/locale";
 const domain = (pathname: string) =>
   `https://www.thegreenvintage.com${pathname}`;
 
-const getRandomDate = (padding: number) => {
-  return new Date(new Date().getTime() - padding + Math.random() * padding);
-};
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sitemaps = await Promise.all(
     locales.map(async (locale) => {
@@ -21,7 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       const topPageSitemap = {
         url: domain(`/${locale}`),
-        lastModified: getRandomDate(100000000),
         changeFrequency: "weekly",
         priority: 1,
       } as const;
@@ -34,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           const url = n("team_building", slug);
           return {
             url: domain(url),
-            lastModified: getRandomDate(100000000),
+            lastModified: teamBuilding.updatedAt,
             changeFrequency: "weekly",
             priority: 0.8,
           } as const;
@@ -50,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           const url = n("projects", slug);
           return {
             url: domain(url),
-            lastModified: getRandomDate(100000000),
+            lastModified: project.updatedAt,
             changeFrequency: "weekly",
             priority: 0.8,
           } as const;
@@ -109,7 +104,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const url = n(section);
         return {
           url: domain(url),
-          lastModified: getRandomDate(2000000000),
           changeFrequency: "weekly",
           priority: 0.7,
         } as const;

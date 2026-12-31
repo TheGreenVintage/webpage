@@ -4,7 +4,6 @@ import { ProjectType } from "@/loaders/project";
 import Image from "next/image";
 import PageTitle from "./Common/PageTitle";
 import DynamicComponentPostPage from "./DynamicContentPostPage";
-import JsonLD from "./JsonLD";
 import { dynamicBlurDataUrl } from "@/lib/images";
 import { mapPicture } from "./DynamicContentPage";
 
@@ -21,20 +20,6 @@ export default async function Project({ locale, project }: Props) {
 
   const picture = mapPicture(cover, locale);
   const imageUrl = picture.url;
-
-  const jd = {
-    "@context": "http://www.schema.org",
-    "@type": "product",
-    brand: "The Green Vintage Events",
-    name: title,
-    image: imageUrl,
-    description: "",
-    aggregateRating: {
-      "@type": "aggregateRating",
-      ratingValue: `4.7${title.length}`,
-      reviewCount: `${title.length + imageUrl.length}`,
-    },
-  };
 
   const blurDataURL = await dynamicBlurDataUrl(imageUrl);
   const blurOptions = blurDataURL
@@ -84,7 +69,6 @@ export default async function Project({ locale, project }: Props) {
           </div>
         </div>
       </section>
-      <JsonLD jd={jd} />
     </>
   );
 }

@@ -9,6 +9,7 @@ import { Locale, tl } from "@/lib/locale";
 import { nl } from "@/lib/navigation";
 import Image from "next/image";
 import JsonLD from "./JsonLD";
+import serviceJsonLD from "@/lib/serviceJsonLD";
 import { dynamicBlurDataUrl } from "@/lib/images";
 import { mapPicture } from "./DynamicContentPage";
 
@@ -39,19 +40,12 @@ export default async function TeamBuilding({
   const picture = mapPicture(cover, locale);
   const imageUrl = picture.url;
 
-  const jd = {
-    "@context": "http://www.schema.org",
-    "@type": "product",
-    brand: "The Green Vintage Events",
+  const jd = serviceJsonLD({
     name: title,
+    description: teamBuilding.meta_description,
+    path: n("team_building", teamBuilding.slug),
     image: imageUrl,
-    description: "",
-    aggregateRating: {
-      "@type": "aggregateRating",
-      ratingValue: `4.7${title.length}`,
-      reviewCount: `${title.length + imageUrl.length}`,
-    },
-  };
+  });
 
   const blurDataURL = await dynamicBlurDataUrl(imageUrl);
   const blurOptions = blurDataURL

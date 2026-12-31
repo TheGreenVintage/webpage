@@ -1,6 +1,7 @@
 import teamBuildingOpenGraphImage from "@/components/TeamBuildingOpenGraph";
 import { loader as teamBuildingLoader } from "@/loaders/teamBuilding";
 import { en as locale } from "@/lib/locale";
+import { notFound } from "next/navigation";
 
 export const alt = "The Green Vintage";
 export const size = {
@@ -14,11 +15,13 @@ export default async function OpenGraphImage({
 }: {
   params: { slug: string };
 }) {
-  const { teamBuilding } = await teamBuildingLoader(locale, params.slug);
+  const data = await teamBuildingLoader(locale, params.slug);
+
+  if (!data) notFound();
 
   return teamBuildingOpenGraphImage({
     size,
     locale,
-    teamBuilding,
+    teamBuilding: data.teamBuilding,
   });
 }

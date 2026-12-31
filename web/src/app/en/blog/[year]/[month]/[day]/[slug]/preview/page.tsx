@@ -29,7 +29,7 @@ export async function generateMetadata(props: Props) {
   const metaTitle = post.meta_title;
   const metaDescription = post.meta_description;
 
-  return generateMetadataByLocale({
+  const metadata = await generateMetadataByLocale({
     locale,
     section: "blog",
     tail,
@@ -38,6 +38,8 @@ export async function generateMetadata(props: Props) {
     metaDescription,
     includeCompanyName: false,
   });
+
+  return { ...metadata, robots: { index: false }, alternates: {} };
 }
 
 export default async function Page(props: Props) {

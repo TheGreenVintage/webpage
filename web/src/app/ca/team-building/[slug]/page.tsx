@@ -5,6 +5,7 @@ import {
 } from "@/loaders/teamBuilding";
 import { loader as teamBuildingsLoader } from "@/loaders/teamBuildings";
 import TeamBuilding from "@/components/TeamBuilding";
+import { notFound } from "next/navigation";
 import { generateMetadataByLocale } from "@/lib/generateMetadata";
 import { nl } from "@/lib/navigation";
 import { ca as locale, tl } from "@/lib/locale";
@@ -29,7 +30,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: Props) {
   const params = await props.params;
-  const { teamBuilding } = await teamBuildingLoader(locale, params.slug);
+  const data = await teamBuildingLoader(locale, params.slug);
+
+  if (!data) notFound();
+
+  const { teamBuilding } = data;
 
   const t = tl(locale);
   const n = nl(locale);
@@ -52,10 +57,11 @@ export async function generateMetadata(props: Props) {
 
 export default async function Page(props: Props) {
   const params = await props.params;
-  const { teamBuilding, others } = await teamBuildingLoader(
-    locale,
-    params.slug,
-  );
+  const data = await teamBuildingLoader(locale, params.slug);
+
+  if (!data) notFound();
+
+  const { teamBuilding, others } = data;
 
   return (
     <TeamBuilding
