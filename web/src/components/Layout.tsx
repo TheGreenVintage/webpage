@@ -18,10 +18,6 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-if (typeof window !== "undefined") {
-  require("bootstrap/dist/js/bootstrap");
-}
-
 export default function Layout({
   children,
   locale,

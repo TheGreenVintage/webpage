@@ -1,6 +1,8 @@
 import PageTitle from "./Common/PageTitle";
 import { Locale, tl } from "@/lib/locale";
-import { ContentType } from "@/loaders/businessEvents";
+import { ContentType as BusinessEventsContent } from "@/loaders/businessEvents";
+import { ContentType as CorporativePartiesContent } from "@/loaders/corporativeParties";
+import { ContentType as ReceptiveTripsContent } from "@/loaders/receptiveTrips";
 
 import DynamicComponentPage from "./DynamicContentPage";
 import { nl } from "@/lib/navigation";
@@ -9,20 +11,24 @@ import serviceJsonLD from "@/lib/serviceJsonLD";
 
 type Props = {
   locale: Locale;
+  type: "business-events" | "corporative-parties" | "receptive-trips";
   title?: string | null;
-  content: ContentType[];
+  content:
+    | BusinessEventsContent[]
+    | CorporativePartiesContent[]
+    | ReceptiveTripsContent[];
   metaDescription: string | null;
 };
 
-export default function BusinessEvents({
+export default function ServicePage({
   locale,
+  type,
   title: overWritenTitle,
   content,
   metaDescription,
 }: Props) {
   const t = tl(locale);
   const n = nl(locale);
-  const type = "business-events";
 
   const title = overWritenTitle ?? t(`sections.subservices.${type}`);
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { loader } from "@/loaders/businessEvents";
-import BusinessEvents from "@/components/BusinessEvents";
+import ServicePage from "@/components/ServicePage";
 import { generateMetadataByLocale } from "@/lib/generateMetadata";
 import { tl, es as locale } from "@/lib/locale";
 
@@ -27,8 +27,9 @@ export default async function Page() {
   const businessEvents = await loader(locale);
 
   return (
-    <BusinessEvents
+    <ServicePage
       locale={locale}
+      type="business-events"
       title={businessEvents.title}
       content={businessEvents.content}
       metaDescription={businessEvents.meta_description ?? null}

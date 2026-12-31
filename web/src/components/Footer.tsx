@@ -235,19 +235,6 @@ export default function Footer({ locale }: Props) {
                   <CalendlyPopupLink
                     label={t("footer.schedule_meeting")}
                   />
-                  <Script id="calendly-badge-widget" strategy="lazyOnload">
-                    {`window.addEventListener('load', function () {
-  if (!window.Calendly) return;
-
-  window.Calendly.initBadgeWidget({
-    url: 'https://calendly.com/thegreenvintage-info/30min',
-    text: 'Reserva una llamada',
-    color: '#66ac82',
-    textColor: '#ffffff',
-    branding: true
-  });
-});`}
-                  </Script>
                 </div>
               </div>
             </div>

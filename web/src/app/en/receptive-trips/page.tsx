@@ -1,6 +1,6 @@
 import React from "react";
 import { loader } from "@/loaders/receptiveTrips";
-import ReceptiveTrips from "@/components/ReceptiveTrips";
+import ServicePage from "@/components/ServicePage";
 import { generateMetadataByLocale } from "@/lib/generateMetadata";
 import { tl, en as locale } from "@/lib/locale";
 
@@ -27,8 +27,9 @@ export default async function Page() {
   const { page } = await loader(locale);
 
   return (
-    <ReceptiveTrips
+    <ServicePage
       locale={locale}
+      type="receptive-trips"
       title={page.title}
       content={page.content}
       metaDescription={page.meta_description ?? null}

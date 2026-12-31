@@ -2,6 +2,7 @@ import { ComponentContentText } from "@/generated/graphql";
 import { Markdown } from "@/components/Markdown";
 import { PostType } from "@/loaders/post";
 import Image from "next/image";
+import { Accordion } from "./blocks/Faqs";
 import Lightroom from "./blocks/Lightroom";
 import classNames from "classnames";
 import { Locale } from "@/lib/locale";
@@ -120,48 +121,8 @@ type FaqsProps = {
   content: any;
 };
 
-type FaqsItem = {
-  question: string;
-  answer: string;
-};
-
 function FaqsContent({ content }: FaqsProps) {
-  const { items } = content;
-
-  // FIXME: This hard-coded faqs id is a temporary solution
-
-  return (
-    <div className="bd-faqs">
-      <div className="accordion" id="accordionExample">
-        {items.map((item: FaqsItem, index: number) => (
-          <div key={index} className="accordion-item">
-            <h2 className="accordion-header" id="headingOne">
-              <button
-                className="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#collapseOne"
-                aria-expanded="false"
-                aria-controls="collapseOne"
-              >
-                {item.question}
-              </button>
-            </h2>
-            <div
-              id="collapseOne"
-              className="accordion-collapse collapse"
-              aria-labelledby="headingOne"
-              data-bs-parent="#accordionExample"
-            >
-              <div className="accordion-body">
-                <p>{item.answer}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  return <Accordion items={content.items} />;
 }
 
 type Yolo = NonNullable<PostType["content"]>;

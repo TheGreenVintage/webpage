@@ -21,6 +21,7 @@ const Item = ({ question, answer }: FaqsItem) => {
           className={`accordion-button ${!isOpen ? "collapsed" : ""}`}
           type="button"
           onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
         >
           {question}
         </button>
@@ -34,22 +35,24 @@ const Item = ({ question, answer }: FaqsItem) => {
   );
 };
 
+export function Accordion({ items }: FaqsProps) {
+  return (
+    <div className="bd-faqs">
+      <div className="accordion">
+        {items.map((item: FaqsItem, index: number) => (
+          <Item key={index} question={item.question} answer={item.answer} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Faqs({ items }: FaqsProps) {
   return (
     <div className="container">
       <div className="row">
         <div className="col-lg-8 offset-lg-2 col-md-12">
-          <div className="bd-faqs">
-            <div className="accordion">
-              {items.map((item: FaqsItem, index: number) => (
-                <Item
-                  key={index}
-                  question={item.question}
-                  answer={item.answer}
-                />
-              ))}
-            </div>
-          </div>
+          <Accordion items={items} />
         </div>
       </div>
     </div>

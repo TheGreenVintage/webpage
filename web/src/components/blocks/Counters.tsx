@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import CountUp from "react-countup";
-import VisibilitySensor from "react-visibility-sensor";
 
 type Counter = {
   value: number;
@@ -14,16 +13,30 @@ type Props = {
 };
 
 export default function Counters({ counters }: Props) {
-  const [isViewCount, setIsViewCount] = useState(false);
+  const [hasBeenSeen, setHasBeenSeen] = useState(false);
 
-  const onVisibilityChange = (isVisible: boolean) => {
-    if (isVisible) {
-      setIsViewCount(!isViewCount);
-    }
-  };
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+
+        setHasBeenSeen(true);
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(sectionRef.current);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="bd-fact-area-four">
+    <section ref={sectionRef} className="bd-fact-area-four">
       <div className="bd-custom-container">
         <div className="bd-fact-area-four-bg gray-bg pt-110 pb-85">
           <div className="container">
@@ -35,13 +48,7 @@ export default function Counters({ counters }: Props) {
                       <div className="bd-fact-inner">
                         <h2 className="bd-fact-title">
                           <span className="">
-                            <VisibilitySensor
-                              onChange={onVisibilityChange}
-                              offset={{ top: 10 }}
-                              delayedCall
-                            >
-                              <CountUp end={!isViewCount ? counter.value : 0} />
-                            </VisibilitySensor>
+                            <CountUp end={hasBeenSeen ? counter.value : 0} />
                           </span>
                         </h2>
                         <span className="bd-fact-subtitle">

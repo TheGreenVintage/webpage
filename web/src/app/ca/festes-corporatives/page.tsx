@@ -1,6 +1,6 @@
 import React from "react";
 import { loader } from "@/loaders/corporativeParties";
-import CorporativeParties from "@/components/CorporativeParties";
+import ServicePage from "@/components/ServicePage";
 import { generateMetadataByLocale } from "@/lib/generateMetadata";
 import { tl, ca as locale } from "@/lib/locale";
 
@@ -27,8 +27,9 @@ export default async function Page() {
   const corporativeParties = await loader(locale);
 
   return (
-    <CorporativeParties
+    <ServicePage
       locale={locale}
+      type="corporative-parties"
       title={corporativeParties.title}
       content={corporativeParties.content}
       metaDescription={corporativeParties.meta_description ?? null}
