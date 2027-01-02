@@ -2,6 +2,7 @@
 
 import { Locale, tl } from "@/lib/locale";
 import {
+  fillTimeName,
   honeypotName,
   initialQuoteState,
   inputNames,
@@ -13,7 +14,7 @@ import {
 } from "@/lib/quoteForm";
 import { requestQuote } from "@/lib/requestQuote";
 import { unstable_rethrow } from "next/navigation";
-import { useActionState, useEffect, useRef } from "react";
+import { SyntheticEvent, useActionState, useEffect, useRef } from "react";
 
 type Props = {
   locale: Locale;
@@ -55,7 +56,23 @@ export default function ContactForm({ locale }: Props) {
     initialQuoteState,
   );
   const form = useRef<HTMLFormElement>(null);
+  const fillStart = useRef<number | null>(null);
   const t = tl(locale);
+
+  // isTrusted is false for events made by a script
+  const markFilling = (event: SyntheticEvent) => {
+    if (event.nativeEvent.isTrusted) fillStart.current ??= performance.now();
+  };
+
+  const submit = (formData: FormData) => {
+    if (fillStart.current !== null) {
+      const fillTime = Math.ceil(performance.now() - fillStart.current);
+
+      formData.set(fillTimeName, String(fillTime));
+    }
+
+    formAction(formData);
+  };
 
   useEffect(() => {
     if (state.status !== "invalid") return;
@@ -72,6 +89,10 @@ export default function ContactForm({ locale }: Props) {
       id,
       name: inputNames[field],
       defaultValue: state.values[field],
+      onClick: markFilling,
+      onKeyDown: markFilling,
+      onKeyUp: markFilling,
+      onPaste: markFilling,
       "aria-required": required,
       "aria-invalid": Boolean(error),
       "aria-describedby": error ? `${id}-error` : undefined,
@@ -95,7 +116,7 @@ export default function ContactForm({ locale }: Props) {
 
   return (
     // noValidate: the browser would show its messages in its own language
-    <form ref={form} action={formAction} noValidate>
+    <form ref={form} action={submit} noValidate>
       <input type="hidden" name="locale" value={locale} />
       {quoteFields.map(renderField)}
       <div className="bd-contact-field nhighlight" aria-hidden="true">

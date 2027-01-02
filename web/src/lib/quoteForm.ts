@@ -41,6 +41,13 @@ export const inputNames: Record<QuoteField, string> = {
 
 export const honeypotName = "message";
 
+// Milliseconds since the visitor first tapped, typed or pasted in a field.
+// Empty if that never happened: autofill and paste still need it, because the
+// message is never autofilled, but scripts often set the values directly.
+export const fillTimeName = "fill_time";
+
+export const minFillTime = 2000;
+
 const maxLengths: Record<QuoteField, number> = {
   name: 100,
   email: 254,
@@ -75,6 +82,19 @@ export function readQuoteValues(formData: FormData): QuoteValues {
     subject: readLine("subject"),
     message: read("message"),
   };
+}
+
+// One long word that keeps switching case, like "XUfATKwHbPyYTnBEvVr"
+function looksRandom(text: string) {
+  return (
+    /^[A-Za-z]{10,}$/.test(text) &&
+    (text.match(/[a-z][A-Z]/g) ?? []).length >= 3
+  );
+}
+
+// Needs the message and another field, so one odd name or code is not enough
+export function isGibberish({ name, subject, message }: QuoteValues) {
+  return looksRandom(message) && (looksRandom(name) || looksRandom(subject));
 }
 
 export function validateQuote(values: QuoteValues): QuoteErrors {

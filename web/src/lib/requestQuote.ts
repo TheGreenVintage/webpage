@@ -3,6 +3,9 @@
 import { nl } from "@/lib/navigation";
 import {
   honeypotName,
+  fillTimeName,
+  isGibberish,
+  minFillTime,
   QuoteState,
   QuoteValues,
   readQuoteValues,
@@ -16,7 +19,7 @@ import { defaultLocale, locales } from "./locale";
 // Used until MAILGUN_DOMAIN is set. See "Contact form" in the README.
 const sandboxDomain = "sandboxcbfea99dc8204e3e9510b31627f9259f.mailgun.org";
 
-const reportBot = async () => {
+const reportBot = async (reason: string) => {
   try {
     await fetch("https://stats.thegreenvintage.com/api/event", {
       method: "POST",
@@ -27,7 +30,7 @@ const reportBot = async () => {
         name: "Bot Detected",
         url: "https://www.thegreenvintage.com",
         domain: "thegreenvintage.com",
-        reason: "honeypot",
+        reason,
       }),
       signal: AbortSignal.timeout(3000),
     });
@@ -36,16 +39,30 @@ const reportBot = async () => {
   }
 };
 
+function findBotReason(formData: FormData, values: QuoteValues) {
+  if (formData.get(honeypotName)) return "honeypot";
+
+  const fillTime = Number(formData.get(fillTimeName));
+
+  if (!fillTime) return "no_interaction";
+  if (fillTime < minFillTime) return "too_fast";
+  if (isGibberish(values)) return "gibberish";
+
+  return null;
+}
+
 // Never log what the visitor typed: it is personal data.
 export async function requestQuote(formData: FormData): Promise<QuoteState> {
   const locale =
     locales.find((item) => item === formData.get("locale")) ?? defaultLocale;
   const values = readQuoteValues(formData);
 
-  if (formData.get(honeypotName)) {
-    console.log("Contact form: bot detected");
+  const botReason = findBotReason(formData, values);
 
-    await reportBot();
+  if (botReason) {
+    console.log(`Contact form: bot detected (${botReason})`);
+
+    await reportBot(botReason);
 
     // Not a silent redirect, in case a person ever ends up here
     return { status: "failed", values, errors: {} };

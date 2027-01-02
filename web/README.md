@@ -28,6 +28,8 @@ The form sends an email with Mailgun. It reads these environment variables:
 
 The email is sent from `web@<MAILGUN_DOMAIN>`, and replying to it writes to the visitor.
 
+A request is treated as a bot, and not sent, when the hidden field is filled in, nobody tapped, typed or pasted in a field, it was sent less than 2 seconds after starting, or the text is random letters. The visitor sees the "couldn't send" message with our address. The logs show the reason, never the text.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
